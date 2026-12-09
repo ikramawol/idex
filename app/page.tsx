@@ -1,69 +1,53 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import { useEffect } from "react";
 
 export default function Home() {
+  useEffect(() => {
+    import("@/lib/ikru").then((m) => m.start());
+  }, []);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <div className="app" id="app">
+        <aside className="side" id="side"></aside>
+        <div className="main">
+          <div className="top">
+            <div className="sr">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <input id="q" type="search" placeholder="Search projects, tasks, ideas and docs" aria-label="Search" autoComplete="off" />
+              <div className="dd" id="sd"></div>
+            </div>
+            <div className="sp"></div>
+            <div className="tw">
+              <button className="b p" data-a="menu" data-m="nm">+ New</button>
+              <div className="dd" id="nm">
+                <button data-a="newp">Project</button>
+                <button data-a="newt">Task</button>
+                <button data-a="newi">Idea</button>
+                <button data-a="newd">Doc</button>
+              </div>
+            </div>
+            <button className="b i" id="tm" data-a="tmode" aria-label="Toggle theme"></button>
+            <div className="tw">
+              <button className="b i" data-a="menu" data-m="nt" aria-label="Notifications">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0" />
+                </svg>
+              </button>
+              <span className="badge" id="bd" hidden></span>
+              <div className="dd" id="nt"></div>
+            </div>
+          </div>
+          <main id="view" tabIndex={-1}></main>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+      <div id="pub" hidden></div>
+      <div className="ov" id="ov" hidden></div>
+      <div className="toast" id="ts" role="status" hidden></div>
+    </>
   );
 }
